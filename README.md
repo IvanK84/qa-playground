@@ -37,8 +37,7 @@ qa-playground/
 │   │   └── booking.spec.ts
 │   ├── db/                     # Database & data quality test suites
 │   │   └── bookingData.spec.ts
-│   ├── todoMvc.spec.ts         # UI test suites
-│   └── example.spec.ts
+│   └── todoMvc.spec.ts         # UI test suites
 ├── playwright.config.ts        # Global Playwright config (projects: chromium, api, db)
 └── package.json
 ```

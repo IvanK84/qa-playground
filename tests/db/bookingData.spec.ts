@@ -72,16 +72,16 @@ test(
     bookingDB.insert(createdBooking.id, booking);
 
     // Create another booking
-    const anotherResposeData = await createBooking({
+    const anotherResponseData = await createBooking({
       totalprice: 120,
       firstname: "Joe",
     });
-    const anotherResponse = await bookingClient.get(anotherResposeData.id);
+    const anotherResponse = await bookingClient.get(anotherResponseData.id);
 
     expect(anotherResponse.status()).toBe(200);
     const anotherBooking = await anotherResponse.json();
 
-    bookingDB.insert(anotherResposeData.id, anotherBooking);
+    bookingDB.insert(anotherResponseData.id, anotherBooking);
 
     // Verify that checkout date is later than checkin date
     const dateCheckRows = bookingDB.findInvalidDates();
