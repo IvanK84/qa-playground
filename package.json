@@ -2,7 +2,8 @@
   "name": "qa-playground",
   "version": "1.0.0",
   "scripts": {
-    "test": "playwright test"
+    "test": "playwright test",
+    "check:coverage": "tsx scripts/check-ac-coverage.ts"
   },
   "keywords": [],
   "author": "Ivan Kucera",
@@ -11,9 +12,14 @@
   "devDependencies": {
     "@playwright/test": "^1.64.1",
     "@types/better-sqlite3": "^9.6.0",
-    "@types/node": "^26.6.5"
+    "@types/node": "^26.6.5",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
   },
   "dependencies": {
     "better-sqlite3": "^13.0.3"
+  },
+  "allowScripts": {
+    "better-sqlite3@13.0.3": true
   }
 }
