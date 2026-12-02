@@ -6,6 +6,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   api-and-db:
     name: API and DB tests
@@ -45,3 +48,16 @@ jobs:
           name: report-ui
           path: playwright-report/
           retention-days: 14
+
+  coverage:
+    name: AC coverage check
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - run: npm run check:coverage
