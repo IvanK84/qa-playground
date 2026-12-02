@@ -4,5 +4,5 @@ This file serves as a scenario registry. Each prefix with its requirement file, 
 
 | Prefix | Feature           | Requirement File                  | Scenario File                          | Scenario Status | Test Status |
 | ------ | ----------------- | --------------------------------- | -------------------------------------- | --------------- | ----------- |
-| FLT    | FILTER            | requirements/todomvc-filters.md   | scenarios/todomvc-filters.md           | reviewed        | none        |
+| FLT    | FILTER            | requirements/todomvc-filters.md   | scenarios/todomvc-filters.md           | reviewed        | drafted     |
 | WWT    | WRITER SKILL EVAL | requirements/writer-skill-test.md | evals/test-writer/writer-skill-eval.md | drafted         | none        |
