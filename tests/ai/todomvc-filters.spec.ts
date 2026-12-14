@@ -150,7 +150,7 @@ test.describe("Filters the todo list", () => {
       await headerComponent.addToDo("Call Cal");
       await footerComponent.showActive();
 
-      await mainComponent.markAsDone("Buy bread");
+      await mainComponent.toggleText("Buy bread");
 
       await expect(mainComponent.todoItems).toHaveText(["Call Cal"]);
     },

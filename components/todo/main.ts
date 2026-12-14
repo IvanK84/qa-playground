@@ -13,14 +13,14 @@ export class MainComponent {
     await this.todoItems
       .filter({ hasText: text })
       .getByLabel("Toggle Todo")
-      .click();
+      .check();
   }
 
   async markAsActive(text: string) {
     await this.todoItems
       .filter({ hasText: text })
       .getByLabel("Toggle Todo")
-      .click();
+      .click(); // Under the Active or Completed filter the row disappears after the click, so .uncheck() can't re-verify it
   }
 
   async remove(text: string) {
@@ -31,5 +31,12 @@ export class MainComponent {
 
   async completeAll() {
     await this.markAllAsComplete.check();
+  }
+
+  async toggleText(text: string) {
+    await this.todoItems
+    .filter({ hasText: text })
+    .getByLabel("Toggle Todo")
+    .click(); // Under the Active or Completed filter the row disappears after the click, so .check() can't re-verify it
   }
 }
