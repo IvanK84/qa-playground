@@ -1,0 +1,57 @@
+sequenceDiagram
+    autonumber
+    actor QA as QA Engineer
+    participant Req as Requirements (.md)
+    participant AI as Claude Code
+    participant Skills as Skills and CLAUDE.md
+    participant Scn as Scenarios (.md)
+    participant MCP as Playwright MCP
+    participant App as TodoMVC (UI under test)
+    participant Tests as Test Suite
+    participant CI as CI (GitHub Actions)
+    participant Chk as Coverage Checker
+
+    Note over QA,Chk: Phase 1 - Requirements to reviewed scenarios
+    QA->>Req: Write story and numbered ACs (id-prefix FLT, FLT-1, FLT-2 ...)
+    QA->>AI: Ask for scenarios for the requirement file
+    AI->>Skills: Load scenario-writer skill
+    AI->>Req: Read ACs and id-prefix
+
+    alt Missing prefix, prefix conflict or vague AC
+        AI-->>QA: Stop and ask numbered questions
+        QA->>Req: Fix the requirement or answer
+    end
+
+    AI->>Scn: Write draft Given-When-Then scenarios (status drafted)
+    AI-->>QA: Report open ACs and proposed negative cases
+    QA->>Scn: Review, edit and set status reviewed
+    Note over QA,Scn: Human gate 1 - only a person sets `reviewed` state
+
+    Note over QA,Chk: Phase 2 - Scenarios to UI Tests
+    QA->>AI: Ask for UI tests for the reviewed scenarios
+    AI->>Skills: Load test-writer skill (repo conventions)
+    AI->>MCP: Open TodoMVC and take page snapshots
+    MCP->>App: Drive a real browser (add, complete, filter)
+    App-->>MCP: Accessibility snapshot
+    MCP-->>AI: Roles, names and test ids for locators
+    AI->>Tests: Write draft spec using fixtures and page components, tag @FLT-n
+
+    loop Until the draft is green
+        AI->>Tests: Run the UI project
+        Tests->>App: Execute the UI flow
+        App-->>Tests: Page behaviour
+        Tests-->>AI: Pass or fail with error message
+    end
+
+    QA->>Tests: Review with checklist (await, web-first assertions, cleanup)
+    QA->>Tests: Break a test on purpose to prove it can fail
+    Note over QA,Tests: Human gate 2 - review the AI draft like any other code
+
+    Note over QA,Chk: Phase 3 - Pipeline and Traceability
+    QA->>CI: Push or open a pull request
+    CI->>Tests: Run UI, API and DB projects
+    CI->>Chk: Run the coverage check
+    Chk->>Req: Read AC ids
+    Chk->>Tests: Read AC tags
+    Chk-->>CI: Pass or fail (every AC has a test, no unknown tags)
+    CI-->>QA: Green or red with HTML report

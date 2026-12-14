@@ -2,9 +2,9 @@ import type { Page, Locator } from "@playwright/test";
 
 export class FooterComponent {
   public readonly todoCount: Locator;
-  private readonly filterAll: Locator;
-  private readonly filterActive: Locator;
-  private readonly filterCompleted: Locator;
+  public readonly filterAll: Locator;
+  public readonly filterActive: Locator;
+  public readonly filterCompleted: Locator;
   private readonly clearCompletedButton: Locator;
 
   constructor(public readonly page: Page) {

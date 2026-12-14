@@ -1,0 +1,34 @@
+flowchart LR
+    A["1. Write requirements: <br/>stories and numbered ACs"]
+    B["2. AI drafts scenarios<br/>in Given-When-Then format"]
+    C{"3. Human review<br/>of scenarios"}
+    D["4. AI drafts tests<br/>tagged with AC IDs"]
+    E{"5. Human review<br/>of tests"}
+    F["6. CI runs tests<br/>and coverage check"]
+    G["7. Traceable result and quality gate:<br/>all tests green, every AC has a scenario and a test"]
+    H{"8. Go / no-go decision<br/>by release owner"}
+    I["9. Release"]
+
+    A --> B --> C
+    C -->|Unclear or missing| A
+    C -->|Approved| D
+    D --> E
+    E -->|changes needed| D
+    E -->|Approved| F
+    F -->|Red| D
+    F -->|Green| G
+    G --> H
+    H -->|Go| I
+    H -->|No-go: fix the code and re-run| F
+
+    classDef human fill:#e8f5e9,stroke:#2e7d32,stroke-width:3px,color:#000
+    classDef ai fill:#ede7f6,stroke:#6b4fbb,stroke-width:2px,color:#000
+    classDef auto fill:#e3f2fd,stroke:#2f6fa7,stroke-width:2px,color:#000
+    classDef person fill:#fff8e1,stroke:#b28900,stroke-width:2px,color:#000
+    classDef release fill:#c8e6c9,stroke:#1b5e20,stroke-width:3px,color:#000
+
+    class A person
+    class B,D ai
+    class C,E,H human
+    class F,G auto
+    class I release
